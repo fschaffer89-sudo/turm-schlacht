@@ -27,7 +27,7 @@ h1,h2{margin:0;color:#fff;text-align:center;font-weight:400;font-size:clamp(40px
 .sign button{min-height:60px;border-radius:16px;color:#fff;font-size:27px;text-shadow:0 2px 0 #0006;box-shadow:0 6px 0 #0005}
 .sign button:active{transform:translateY(4px);box-shadow:0 2px 0 #0005}
 .g{background:#2f9e3f}.y{background:#d97a06}.r{background:#d3302a}.b{background:#1f6fd0}
-.b2{background:#7a3fc4}.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}.teams button{width:100%;font-size:24px}.teams button.me{outline:5px solid #ffd23e}.teams div{min-height:52px;font-size:19px;line-height:1.35;padding-top:6px}.sign input{width:100%;height:64px;border:4px solid #6d4220;border-radius:16px;background:#fff;color:var(--ink);font:36px "Lilita One",sans-serif;letter-spacing:6px;text-align:center;-webkit-user-select:text;user-select:text}#lc{display:grid;gap:12px}.code{font-size:44px!important;letter-spacing:6px;background:#fff;border-radius:16px;line-height:1.3}.go{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.go button{font-size:20px;min-height:54px;padding:0}.sign p.s{font-size:19px}
+.b2{background:#7a3fc4}.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}.teams button{width:100%;font-size:24px}.teams button.me{outline:5px solid #ffd23e}.teams div{min-height:52px;font-size:19px;line-height:1.35;padding-top:6px}.sign input{width:100%;height:64px;border:4px solid #6d4220;border-radius:16px;background:#fff;color:var(--ink);font:36px "Lilita One",sans-serif;letter-spacing:6px;text-align:center;-webkit-user-select:text;user-select:text}#lc{display:grid;gap:12px}.code{font-size:44px!important;letter-spacing:6px;background:#fff;border-radius:16px;line-height:1.3}.go{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#lobby h2{font-size:clamp(28px,9vw,38px)}#lobby .sign{gap:9px;padding:14px}#lobby .sign>button{min-height:52px}#lobby #lteams div div{min-height:28px}#lgo,#gw{display:grid;gap:10px}#gw button{width:100%}.go button.me{outline:5px solid #ffd23e}.go button:not(.me){opacity:.62}.go button{font-size:20px;min-height:54px;padding:0}.sign p.s{font-size:19px}
 @media(max-height:480px){.ov{flex-direction:row;gap:28px}h1,h2{font-size:42px;max-width:300px}.sign{gap:10px;padding:12px}.sign button{min-height:52px}#fire{bottom:20px}}
 </style></head><body>
 <canvas id="cv"></canvas>
@@ -35,7 +35,7 @@ h1,h2{margin:0;color:#fff;text-align:center;font-weight:400;font-size:clamp(40px
 <div class="top"><button id="snd" aria-label="Ton an oder aus"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z" fill="#2b1a0e"/><path id="wav" d="M16 8c3 2 3 6 0 8M19 5c5 4 5 10 0 14" fill="none" stroke="#2b1a0e" stroke-width="2.4" stroke-linecap="round"/><path id="mut" d="M16 9l6 6m0-6l-6 6" stroke="#e23b34" stroke-width="3" stroke-linecap="round" style="display:none"/></svg></button><button id="pau" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z" fill="#2b1a0e"/></svg></button></div>
 
 <div class="ov" id="menu"><h1>Turm-Schlacht im Wald</h1><div class="sign"><p>Wie schwer?</p><button class="g" data-d="0" id="d0">Leicht</button><button class="y" data-d="1" id="d1">Mittel</button><button class="r" data-d="2" id="d2">Schwer</button><button class="b2" id="multi">Zusammen spielen</button></div></div>
-<div class="ov" id="lobby" hidden><h2>Zusammen spielen</h2><div class="sign"><div id="lc"><button class="g" id="mk">Neues Spiel</button><p class="s">Oder Code eintippen:</p><input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" aria-label="Code" placeholder="12345"><button class="b" id="jn">Mitspielen</button></div><p id="lt"></p><div id="lh" hidden><p class="s">Dein Code:</p><p class="code" id="cd"></p></div><button class="b" id="shr" hidden>Link schicken</button><div class="teams" id="lteams" hidden><div><button class="b" id="t0">Blau</button><div id="l0"></div></div><div><button class="r" id="t1">Rot</button><div id="l1"></div></div></div><div id="lgo" hidden><p class="s">Alle da? Einer drückt für alle:</p><div class="go"><button class="g" data-n="0" id="n0">Leicht</button><button class="y" data-n="1" id="n1">Mittel</button><button class="r" data-n="2" id="n2">Schwer</button></div></div><button class="b2" id="home3">Zurück</button></div></div>
+<div class="ov" id="lobby" hidden><h2>Zusammen spielen</h2><div class="sign"><div id="lc"><button class="g" id="mk">Neues Spiel</button><p class="s">Oder Code eintippen:</p><input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" aria-label="Code" placeholder="12345"><button class="b" id="jn">Mitspielen</button></div><p id="lt"></p><div id="lh" hidden><p class="s">Dein Code:</p><p class="code" id="cd"></p></div><button class="b" id="shr" hidden>Link schicken</button><div class="teams" id="lteams" hidden><div><button class="b" id="t0">Blau</button><div id="l0"></div></div><div><button class="r" id="t1">Rot</button><div id="l1"></div></div></div><div id="lgo" hidden><p class="s">Alle da? Einer drückt für alle:</p><div class="go"><button class="g" data-n="0" id="n0">Leicht</button><button class="y" data-n="1" id="n1">Mittel</button><button class="r" data-n="2" id="n2">Schwer</button></div><div id="gw"><p class="s" id="gq"></p><button class="g" id="go">Spiel starten</button></div></div><button class="b2" id="home3">Zurück</button></div></div>
 <div class="ov" id="end" hidden><h2 id="et">Gewonnen!</h2><div class="sign"><p id="ep"></p><button class="g" id="again">Nochmal</button><button class="b" id="home">Zum Start</button></div></div>
 <div class="ov" id="pz" hidden><h2>Pause</h2><div class="sign"><button class="g" id="cont">Weiter</button><button class="b" id="home2">Zum Start</button></div></div>
 
@@ -91,7 +91,7 @@ function seeded(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t
 function newGame(demo,seed){const o=[],b=[];if(seed!=null)R=seeded(seed);
  const free=(x,y,d)=>[ET,HT].every(t=>hyp(x-t.x,y-t.y)>230)&&!(y>WH-440&&Math.abs(x-750)<420)&&[...o,...b].every(q=>hyp(x-q.x,y-q.y)>d);
  for(let n=0,t=0;n<46&&t<4000;t++){const x=rnd(60,WW-60),y=rnd(130,WH-90);if(free(x,y,125)){o.push(n<34?{k:0,x,y,r:20,v:R()*3|0,f:1}:{k:1,x,y,r:36});n++}}
- for(let n=0,t=0;n<16&&t<3000;t++){const x=rnd(100,WW-100),y=rnd(200,WH-200);if(free(x,y,105)){b.push({x,y});n++}}
+ for(let n=0,t=0;n<18&&t<4000;t++){const x=rnd(100,WW-100),y=rnd(200,WH-200);if(free(x,y,122)){b.push({x,y});n++}}
  R=Math.random;const K=[];const me=kid(0,750,WH-370,true);if(!demo)K.push(me);me.hair='#5b3216';me.skin='#ffd9b5';me.long=false;
  for(let i=0;i<(demo?10:9);i++)K.push(kid(0,750+(i-4)*85,WH-(demo?1100:300)-(i%2)*70));
  for(let i=0;i<10;i++)K.push(kid(1,220+(i%5)*265+rnd(-50,50),i<5?rnd(420,560):rnd(820,1000)));
@@ -100,9 +100,13 @@ function newGame(demo,seed){const o=[],b=[];if(seed!=null)R=seeded(seed);
 function spawnPk(){for(let t=0;t<60;t++){const x=rnd(90,WW-90),y=rnd(320,WH-320);if(G.o.every(q=>hyp(x-q.x,y-q.y)>q.r+45)&&G.b.every(q=>hyp(x-q.x,y-q.y)>70)&&G.pk.every(q=>hyp(x-q.x,y-q.y)>220)){const n=[0,1,2,3].map(k=>G.pk.filter(p=>p.k==k).length),m=Math.min(...n),L=[0,1,2,3].filter(k=>n[k]==m);G.pk.push({x,y,k:L[R()*L.length|0],t:R()*6});return}}}
 function push(k){for(const o of G.o){const dx=k.x-o.x,dy=k.y-o.y,d=hyp(dx,dy)||1,m=o.r+17;if(d<m){k.x=o.x+dx/d*m;k.y=o.y+dy/d*m}}k.x=cl(k.x,30,WW-30);k.y=cl(k.y,60,WH-30)}
 function clear(a,b){const dx=b.x-a.x,dy=b.y-a.y,L=dx*dx+dy*dy||1;return G.o.every(o=>{const u=cl(((o.x-a.x)*dx+(o.y-a.y)*dy)/L,0,1);return hyp(a.x+dx*u-o.x,a.y+dy*u-o.y)>o.r+3})}
-const inBush=k=>G.b.some(b=>hyp(k.x-b.x,(k.y-b.y)*1.4)<52);
-const hidden_=(k,from)=>k.rev<=0&&hyp(k.x-from.x,k.y-from.y)>150&&inBush(k);
-function nearest(k,max,los){let best=null,bs=1e9;for(const q of G.K){if(q.team==k.team||q.hp<=0)continue;const d=hyp(q.x-k.x,q.y-k.y);if(d>max||(!k.hum&&hidden_(q,k)))continue;const s=d+(los&&!clear(k,q)?600:0);if(s<bs){bs=s;best=q}}return best}
+const inB=(k,b)=>hyp(k.x-b.x,(k.y-b.y)*1.4)<76,inBush=k=>G.b.some(b=>inB(k,b)),sameBush=(k,q)=>G.b.some(b=>inB(k,b)&&inB(q,b));
+// Im Busch ist man für Gegner unsichtbar, außer sie stehen im selben Busch.
+const covered=(k,from)=>inBush(k)&&!sameBush(k,from);
+const seen=k=>G.demo||G.won||k.team==G.me.team||!covered(k,G.me);
+// Computer merken kurz, woher ein Pfeil aus dem Busch kam, zielen dann aber schlecht.
+const hidden_=(k,from)=>covered(k,from)&&(from.hum||k.rev<=0);
+function nearest(k,max,los){let best=null,bs=1e9;for(const q of G.K){if(q.team==k.team||q.hp<=0)continue;const d=hyp(q.x-k.x,q.y-k.y);if(d>max||hidden_(q,k))continue;const s=d+(los&&!clear(k,q)?600:0);if(s<bs){bs=s;best=q}}return best}
 function shoot(k,a,sp){a+=rnd(-sp,sp);k.a=a;k.rev=1.2;G.darts.push({x:k.x+Math.cos(a)*24,y:k.y+Math.sin(a)*24,a,l:RANGE/600+.08,team:k.team,n:G.did++,k:G.K.indexOf(k)});if(k==G.me)snd('shot');else if(!G.demo&&hyp(k.x-G.me.x,k.y-G.me.y)<450)snd('far')}
 function lead(k,q){const t=hyp(q.x-k.x,q.y-k.y)/600;return Math.atan2(q.y+q.vy*t*.8-k.y,q.x+q.vx*t*.8-k.x)}
 function move(k,x,y,s,dt){const ox=k.x,oy=k.y;k.x+=x*s*dt;k.y+=y*s*dt;push(k);k.vx=(k.x-ox)/dt;k.vy=(k.y-oy)/dt;const v=hyp(k.vx,k.vy);k.mv=v>15;k.walk+=v*dt*.055;return v}
@@ -110,7 +114,7 @@ function bot(k,dt){const D=G.D[k.team];k.think-=dt;k.sideT-=dt;if(k.sideT<0){k.s
  if(k.think<0){k.think=.25;k.tg=nearest(k,k.team?560:600,true);k.los=!!k.tg&&clear(k,k.tg)}
  let gx=0,gy=0,sp=k.team?105:112,q=k.tg&&k.tg.hp>0?k.tg:null;
  if(q){const dx=q.x-k.x,dy=q.y-k.y,d=hyp(dx,dy)||1,f=!k.los||d>340?1:d<200?-.8:0;gx=dx/d*f-dy/d*k.side*.7;gy=dy/d*f+dx/d*k.side*.7;k.a=Math.atan2(dy,dx);
-  if(k.los&&d<RANGE-20&&k.cd<=0){shoot(k,lead(k,q),D.s);k.cd=D.c*rnd(.75,1.25)}}
+  if(k.los&&d<RANGE-20&&k.cd<=0){shoot(k,lead(k,q),covered(q,k)?D.s*2+.1:D.s);k.cd=D.c*rnd(.75,1.25)}}
  else{let tx=k.hx,ty=k.hy;const left=G.K.filter(e=>e.team&&e.hp>0).length;if(!k.team||G.t>75||left<4){let bd=1e9;for(const e of G.K)if(e.team!=k.team&&e.hp>0){const d=hyp(e.x-k.x,e.y-k.y);if(d<bd){bd=d;tx=e.x;ty=e.y}}}
   const dx=tx-k.x,dy=ty-k.y,d=hyp(dx,dy);if(d>30){gx=dx/d;gy=dy/d;k.a=Math.atan2(gy,gx)}}
  if(k.dodge>0){k.dodge-=dt;gx=Math.cos(k.da);gy=Math.sin(k.da)}
@@ -145,7 +149,7 @@ function step(dt){G.t+=dt;const me=G.me,live=!G.won&&!G.lost;
  after(dt)}
 function count(){const n=[0,0];G.K.forEach(k=>{if(k.hp>0)n[k.team]++});G.n=n}
 function conquer(t){G.won=.001;G.wt=t;G.darts=[];snd(G.me.team==t?'win':'lose')}
-function after(dt){const me=G.me;
+function after(dt){const me=G.me;if(!G.demo&&me.hp>0){const h=inBush(me);if(h&&!me.hid&&!G.won&&G.t-(G.ht??-9)>4){G.ht=G.t;G.fx.push({x:me.x,y:me.y-70,t:0,l:1.2,txt:'Versteckt!',f:'#fff'})}me.hid=h}
  for(let i=G.fx.length;i--;){const f=G.fx[i];f.t+=dt;if(f.vx!=null){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=(f.g||160)*dt}if(f.t>f.l)G.fx.splice(i,1)}
  const E=RT[1-G.wt];
  if(G.won){G.won+=dt;G.flag=cl((G.won-1)/1.6,0,1);if(G.won>1.8&&G.won<4.5)for(let i=0;i<3;i++)G.fx.push({x:E.x+rnd(-260,260),y:E.y-rnd(150,300),vx:rnd(-50,50),vy:rnd(-60,40),g:120,t:0,l:2,r:6,f:['#ffd23e','#1f7be0','#ff7fb0','#fff','#4fd06a'][R()*5|0],q:1});if(G.won>5&&(mode=='play'||mode=='pause'))finish(me.team==G.wt)}
@@ -157,7 +161,7 @@ function after(dt){const me=G.me;
 const ANI=['Fuchs','Bär','Hase','Wolf','Igel','Eule','Dachs','Reh','Luchs','Biber','Frosch','Otter'];
 let net=null,room=null,myTeam=null,myAni=R()*ANI.length|0,lobbyT=0,sendT=0,seq=0,fireT=0,lastEnd=0;
 const num=(v,a,b)=>cl(Number.isFinite(+v)?+v:0,a,b),pres=o=>{if(room)room.presence(o)};
-const PRE='turm-schlacht-wald-';let msg='',busy=false;
+const PRE='turm-schlacht-wald-3-';let msg='',busy=false,lvl=0;
 /* Der Gastgeber ist die Mitte: alle Gäste schicken ihm ihre Daten, er schickt allen den Spielstand. */
 function makeRoom(link,hub,code){const me=hub?'0':link.id,own={},P=new Map(),conns=new Map();let snap=[],z=0,dead=false,hubConn=null,hubSeen=Date.now(),lastL='';
  const reb=()=>{snap=[{peer:me,sameTab:true,presence:{...own}},...[...P].map(([p,o])=>({peer:p,sameTab:false,presence:o.v}))];if(mode=='lobby')lobbyDraw()};
@@ -190,7 +194,7 @@ const rid=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(3
 function mq(o,subs,onMsg,onUp){let cl_=null,dead=false,last=0,tm_=0;const open=()=>{if(dead)return;try{const c=cl_=new Paho.Client(o.h,o.p,o.u,'ts'+rid());c.onConnected=()=>{if(dead){try{c.disconnect()}catch(e){}return}subs.forEach(t=>c.subscribe(t,{qos:0}));if(onUp)onUp()};c.onMessageArrived=m=>{if(dead)return;let j;try{j=JSON.parse(m.payloadString)}catch(e){return}if(j&&typeof j=='object')onMsg(j)};
   c.onConnectionLost=()=>again();c.connect({useSSL:o.s,timeout:8,keepAliveInterval:20,cleanSession:true,onFailure:()=>again()})}catch(e){again()}},again=()=>{if(!dead){clearTimeout(tm_);tm_=setTimeout(open,1500)}};open();
  return{send(t,j){try{if(cl_&&cl_.isConnected())cl_.send(t,JSON.stringify(j),0,false)}catch(e){}},up:()=>!!cl_&&cl_.isConnected(),fast(j){const t=performance.now(),big=j.s||j.v&&j.v.p;if(big){if(t-last<90)return false;last=t}return true},close(){dead=true;clearTimeout(tm_);try{cl_.disconnect()}catch(e){}}}}
-const TOP=c=>'turm-schlacht-wald/2/'+c+'/';
+const TOP=c=>'turm-schlacht-wald/3/'+c+'/';
 function emitter(o){const L={};o.on=(n,f)=>{(L[n]=L[n]||[]).push(f)};o.fire=(n,v)=>(L[n]||[]).forEach(f=>f(v));return o}
 function hubRelay(code,onConn,onUp){const T=TOP(code);return MQ.map(o=>{const G_=new Map();const q=mq(o,[T+'h'],m=>{const f=m.f;if(typeof f!='string'||!/^[a-z0-9]{8,30}$/.test(f))return;let c=G_.get(f);if(m.bye){if(c)c.fire('close');return}
    if(!c){if(!m.hi||G_.size>=19)return;c=emitter({peer:f,open:true,cast,send:j=>q.send(T+'g/'+f,j),close(){G_.delete(f)}});G_.set(f,c);onConn(c);c.fire('open')}
@@ -221,7 +225,7 @@ const mePeer=()=>room&&room.peers().find(p=>p.sameTab);
 function hostPeer(){if(!room)return null;return room.peers().filter(p=>p.presence.s&&typeof p.presence.s=='object').sort((a,b)=>a.peer<b.peer?-1:1)[0]||null}
 function lobby(){newGame(true);net=null;show('lobby');if(room)pres({n:myAni,tm:myTeam,s:null,p:null});lobbyDraw()}
 function lobbyDraw(){const ok=!!room;$('lc').hidden=ok||busy;$('lh').hidden=$('shr').hidden=!ok||!room.hub;$('lteams').hidden=!ok;$('lt').textContent=msg||(ok?(myTeam==null?'Welche Farbe willst du?':'Du bist: '+ANI[myAni]):'');$('lt').hidden=!$('lt').textContent;
- $('lgo').hidden=!ok||myTeam==null;if(!ok)return;$('cd').textContent=room.code;$('lgo').querySelector('.go').hidden=!room.hub;$('lgo').querySelector('p').textContent=room.hub?'Alle da? Dann los:':'Warte, gleich geht es los!';const P=players(),mp=mePeer();
+ $('lgo').hidden=!ok||myTeam==null;if(!ok)return;$('cd').textContent=room.code;$('lgo').querySelector('.go').hidden=$('gw').hidden=!room.hub;for(const i of[0,1,2])$('n'+i).className='gyr'[i]+(i==lvl?' me':'');{const n=players().length,o=room.peers().length-n;$('gq').textContent='(Sind schon alle Spieler da? '+(n==1?'1 ist':n+' sind')+' bereit'+(o?', '+o+(o==1?' wählt':' wählen')+' noch':'')+')'};$('lgo').querySelector('p').textContent=room.hub?'Wie schwer?':'Warte, gleich geht es los!';const P=players(),mp=mePeer();
  // gleiche Tiere vermeiden
  if(mp&&myTeam!=null&&P.some(q=>q.peer<mp.peer&&q.presence.n===myAni)){const f=ANI.map((_,i)=>i).filter(i=>!P.some(q=>q.presence.n===i));if(f.length){myAni=f[R()*f.length|0];pres({n:myAni});setTimeout(()=>{if(mode=='lobby')lobbyDraw()},0);return}}
  for(const t of[0,1]){$('t'+t).className=(t?'r':'b')+(myTeam===t?' me':'');const box=$('l'+t);box.textContent='';P.filter(q=>q.presence.tm===t).slice(0,10).forEach(q=>{const d=document.createElement('span');d.style.display='block';d.textContent=(ANI[q.presence.n]||'Gast')+(q.sameTab?' (du)':'');box.append(d)})}}
@@ -285,9 +289,9 @@ function draw(){c.setTransform(DPR,0,0,DPR,0,0);c.fillStyle='#3f8a3a';c.fillRect
  for(let x=20;x<WW;x+=74){const s=TREES[(x*7)%3];img(s,x,22,90,190);}
  const vis=(x,y)=>x>L-110&&x<L+vw+110&&y>U-60&&y<U+vh+310,A=[];
  for(const p of G.pk)if(vis(p.x,p.y))A.push([p.y,()=>{const b=Math.sin(tm*3+p.t)*4;ell(c,p.x,p.y,18,7,'#1b451d55');blob(c,p.x,p.y-24+b,25,'#fff');blob(c,p.x,p.y-24+b,21,PC[p.k]);icon(p.k,p.x,p.y-24+b,12)}]);
- for(const k of G.K)if(vis(k.x,k.y))A.push([k.y,()=>drawKid(k)]);
- for(const b of G.b)if(vis(b.x,b.y))A.push([b.y+22,()=>{c.globalAlpha=G.K.some(k=>k.hp>0&&hyp(k.x-b.x,k.y-b.y)<60)?.72:1;img(BUSH,b.x,b.y,75,62);c.globalAlpha=1}]);
- for(const o of G.o)if(vis(o.x,o.y))A.push([o.y+(o.k==2?30:4),()=>{if(o.k==1)return img(ROCK,o.x,o.y,55,52);const hw=o.k?100:75,hh=o.k?230:180;const under=G.K.some(k=>k.hp>0&&k.y<o.y+4&&k.y>o.y-hh&&Math.abs(k.x-o.x)<hw);o.f=(o.f??1)+((under?.45:1)-(o.f??1))*.15;c.globalAlpha=o.f;if(o.k==2){flag(o,o.t);img(TOWER,o.x,o.y+30,110,250)}else img(TREES[o.v],o.x,o.y,91,190);c.globalAlpha=1}]);
+ for(const k of G.K)if(vis(k.x,k.y)&&seen(k))A.push([k.y,()=>drawKid(k)]);
+ for(const b of G.b)if(vis(b.x,b.y))A.push([b.y+48,()=>{const I_=G.K.filter(k=>k.hp>0&&inB(k,b));c.globalAlpha=I_.some(k=>k==G.me)?.5:I_.some(seen)?.72:1;const w=I_.some(k=>k.rev>.95)?Math.sin(tm*45)*4:0;c.save();c.translate(b.x+w,b.y);c.scale(1.5,1.5);img(BUSH,0,0,75,60);c.restore();c.globalAlpha=1}]);
+ for(const o of G.o)if(vis(o.x,o.y))A.push([o.y+(o.k==2?30:4),()=>{if(o.k==1)return img(ROCK,o.x,o.y,55,52);const hw=o.k?100:75,hh=o.k?230:180;const under=G.K.some(k=>k.hp>0&&seen(k)&&k.y<o.y+4&&k.y>o.y-hh&&Math.abs(k.x-o.x)<hw);o.f=(o.f??1)+((under?.45:1)-(o.f??1))*.15;c.globalAlpha=o.f;if(o.k==2){flag(o,o.t);img(TOWER,o.x,o.y+30,110,250)}else img(TREES[o.v],o.x,o.y,91,190);c.globalAlpha=1}]);
  A.sort((a,b)=>a[0]-b[0]);for(const a of A)a[1]();
  for(const d of G.darts){ell(c,d.x,d.y,9,3,'#1b451d44');c.save();c.translate(d.x,d.y-22);c.rotate(d.a);rr(c,-13,-4,20,8,3,d.team?'#c9a4ff':'#ffe27a');rr(c,5,-5,8,10,4,d.team?'#7d3bd1':'#ff6a13');c.restore()}
  const q=G.me.aim;if(!G.demo&&q&&q.hp>0&&G.me.hp>0&&!G.won&&!G.lost){c.strokeStyle='#fff';c.lineWidth=4;const r=34+Math.sin(tm*7)*2;for(let i=0;i<4;i++){c.beginPath();c.arc(q.x,q.y-28,r,tm+i*T/4,tm+i*T/4+.9);c.stroke()}}
@@ -300,7 +304,7 @@ function hud(L,U){const me=G.me;for(let i=0;i<5;i++){heart(28+i*31,32,15,'#2b1a0
  if(G.t<4&&!G.won)txt(me.team?'Schieß alle Blauen ab!':'Schieß alle Roten ab!',W/2,H*.3,Math.min(38,W*.085),'#fff');
  if(net=='guest'&&G.lag>1.5&&!G.won)txt('Warte kurz …',W/2,H*.4,30,'#ffd23e');
  if(net&&me.hp<=0&&!G.won){txt('Du bist raus!',W/2,H*.2,Math.min(36,W*.09),'#fff');txt('Deine Mannschaft kämpft weiter',W/2,H*.2+36,Math.min(24,W*.055),'#ffd23e');return}
- if(!me.aim&&!G.lost&&!G.won){let b=null,bd=1e9;for(const k of G.K)if(k.team!=me.team&&k.hp>0){const d=hyp(k.x-me.x,k.y-me.y);if(d<bd){bd=d;b=k}}if(b){const px=(me.x-L)*Z,py=(me.y-28-U)*Z,a=Math.atan2(b.y-me.y,b.x-me.x),r=78;c.save();c.translate(px+Math.cos(a)*r,py+Math.sin(a)*r);c.rotate(a);poly(c,[[20,0],[-12,-17],[-5,0],[-12,17]],'#fff');poly(c,[[14,0],[-7,-11],[-1,0],[-7,11]],COL[1-me.team]);c.restore()}}
+ if(!me.aim&&!G.lost&&!G.won){let b=null,bd=1e9;for(const k of G.K)if(k.team!=me.team&&k.hp>0&&seen(k)){const d=hyp(k.x-me.x,k.y-me.y);if(d<bd){bd=d;b=k}}if(b){const px=(me.x-L)*Z,py=(me.y-28-U)*Z,a=Math.atan2(b.y-me.y,b.x-me.x),r=78;c.save();c.translate(px+Math.cos(a)*r,py+Math.sin(a)*r);c.rotate(a);poly(c,[[20,0],[-12,-17],[-5,0],[-12,17]],'#fff');poly(c,[[14,0],[-7,-11],[-1,0],[-7,11]],COL[1-me.team]);c.restore()}}
  if(touch||joy.id!=null){const on=joy.id!=null,x=on?joy.x:92,y2=on?joy.y:H-96;c.globalAlpha=on?.9:.6;blob(c,x,y2,56,'#0003');c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.arc(x,y2,56,0,T);c.stroke();blob(c,x+joy.dx*46,y2+joy.dy*46,26,'#fff');c.globalAlpha=1}}
 
 /* ---------- Ton ---------- */
@@ -318,7 +322,7 @@ function start(l){net=null;level=l;audio();newGame(false);show('play')}
 function menu(){if(room)pres({tm:null,s:null,p:null});leave();net=null;newGame(true);show('menu')}
 function finish(w){$('et').textContent=w?'Gewonnen!':net?'Verloren!':'Oh nein!';$('ep').textContent=net?(w?'Euer Team hat den Turm!':'Nächstes Mal klappt es!'):w?'Der Turm gehört dir!':'Alle Herzen weg.';if(net){lastEnd=G.id;pres({tm:null,s:null,p:null});net='over'}show('end')}
 document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>start(+b.dataset.d));
-$('again').onclick=()=>net?lobby():start(level);$('multi').onclick=()=>{audio();lobby()};$('home3').onclick=menu;$('mk').onclick=()=>{audio();openRoom()};$('jn').onclick=()=>{audio();$('code').blur();joinRoom($('code').value.trim())};$('code').onkeydown=e=>{if(e.key=='Enter')$('jn').click()};$('shr').onclick=shareLink;$('t0').onclick=()=>pick(0);$('t1').onclick=()=>pick(1);document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(!hostPeer())hostStart(+b.dataset.n)});$('home').onclick=$('home2').onclick=menu;$('cont').onclick=()=>{audio();show('play')};$('pau').onclick=()=>show('pause');
+$('again').onclick=()=>net?lobby():start(level);$('multi').onclick=()=>{audio();lobby()};$('home3').onclick=menu;$('mk').onclick=()=>{audio();openRoom()};$('jn').onclick=()=>{audio();$('code').blur();joinRoom($('code').value.trim())};$('code').onkeydown=e=>{if(e.key=='Enter')$('jn').click()};$('shr').onclick=shareLink;$('t0').onclick=()=>pick(0);$('t1').onclick=()=>pick(1);document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{lvl=+b.dataset.n;lobbyDraw()});$('go').onclick=()=>{if(room&&room.hub&&!hostPeer())hostStart(lvl)};$('home').onclick=$('home2').onclick=menu;$('cont').onclick=()=>{audio();show('play')};$('pau').onclick=()=>show('pause');
 $('snd').onclick=()=>{muted=!muted;$('mut').style.display=muted?'':'none';$('wav').style.display=muted?'none':''};
 const F=$('fire');F.addEventListener('pointerdown',e=>{e.preventDefault();firing=true;fireT=tm+.16;F.className='on';try{F.setPointerCapture(e.pointerId)}catch(_){}});
 for(const n of['pointerup','pointercancel','lostpointercapture'])F.addEventListener(n,()=>{firing=false;F.className=''});
