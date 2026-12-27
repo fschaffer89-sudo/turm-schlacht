@@ -45,7 +45,13 @@ h1,h2{margin:0;color:#fff;text-align:center;font-weight:400;font-size:clamp(40px
 const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d'),T=Math.PI*2;
 const WW=1500,WH=2400,BLUE=0,RED=1,COL=['#1f7be0','#e23b34'],DCOL=['#1557a3','#a3221d'];
 const RT=[{x:750,y:210},{x:750,y:WH-150}],ET=RT[0],HT=RT[1];
-const DIFF=[{es:.32,ec:3.2,fs:.26,fc:3.6,inv:1.3},{es:.2,ec:2.5,fs:.28,fc:3.8,inv:.9},{es:.12,ec:1.9,fs:.3,fc:3.9,inv:.5}];
+// Stärke der Computer: s Streuung, c Pause zwischen Schüssen, v Tempo, j Ausweichen (0-1); a: ab wann Rot angreift, inv: Schutz nach Treffer
+const DIFF=[{e:{s:.2,c:2.1,v:120,j:.15},f:{s:.24,c:2.8,v:118,j:.15},a:55,inv:1},{e:{s:.13,c:1.5,v:140,j:.4},f:{s:.2,c:2.3,v:130,j:.3},a:30,inv:.6},{e:{s:.105,c:1.3,v:150,j:.5},f:{s:.18,c:2.1,v:138,j:.35},a:20,inv:.45}];
+const HANDI=[.32,.17,.13];
+const boost=(p,q)=>({s:p.s/q,c:p.c/q,v:cl(p.v*(1+(q-1)*.25),95,185),j:cl(p.j*q,0,.9)});
+/* Mannschaften ausgleichen: Wer weniger Menschen hat, bekommt stärkere Computer. */
+function balance(){const h=[0,1].map(t=>G.K.filter(k=>k.hum&&k.team==t).length),d=G.d;if(!h[0]||!h[1]){const t=h[1]?1:0,n=h[t]||1;G.D=[];G.D[t]=d.f;G.D[1-t]=boost(d.e,1+Math.min(4,n-1)*.12);return}
+ const x=h[0]-h[1],m={s:(d.e.s+d.f.s)/2,c:(d.e.c+d.f.c)/2,v:(d.e.v+d.f.v)/2,j:(d.e.j+d.f.j)/2},q=Math.pow(1+HANDI[level],Math.min(3,Math.abs(x)));G.D=x==0?[m,m]:x>0?[boost(m,1/q),boost(m,q)]:[boost(m,q),boost(m,1/q)]}
 const RANGE=430,rnd=(a,b)=>a+R()*(b-a),cl=(v,a,b)=>v<a?a:v>b?b:v,hyp=Math.hypot;
 let R=Math.random;
 let W=0,H=0,DPR=1,Z=1,G,mode='menu',level=0,muted=false,ground,tm=0;
@@ -95,8 +101,8 @@ function newGame(demo,seed){const o=[],b=[];if(seed!=null)R=seeded(seed);
  R=Math.random;const K=[];const me=kid(0,750,WH-370,true);if(!demo)K.push(me);me.hair='#5b3216';me.skin='#ffd9b5';me.long=false;
  for(let i=0;i<(demo?10:9);i++)K.push(kid(0,750+(i-4)*85,WH-(demo?1100:300)-(i%2)*70));
  for(let i=0;i<10;i++)K.push(kid(1,220+(i%5)*265+rnd(-50,50),i<5?rnd(420,560):rnd(820,1000)));
- G={o,b,K,me,demo,seed,id:0,D:[0,1].map(t=>{const d=DIFF[demo?1:level];return t?{s:d.es,c:d.ec}:{s:d.fs,c:d.fc}}),d:DIFF[demo?1:level],wt:0,slots:{},did:1,darts:[],fx:[],pk:[],pkT:1,t:0,cam:{x:750,y:demo?1100:WH-400},won:0,lost:0,flag:0};
- o.push({k:2,x:ET.x,y:ET.y,r:78,t:1},{k:2,x:HT.x,y:HT.y,r:78,t:0});K.forEach(push);if(!demo)for(let i=0;i<5;i++)spawnPk()}
+ G={o,b,K,me,demo,seed,id:0,D:[DIFF[demo?1:level].f,DIFF[demo?1:level].e],d:DIFF[demo?1:level],wt:0,slots:{},did:1,darts:[],fx:[],pk:[],pkT:1,t:0,cam:{x:750,y:demo?1100:WH-400},won:0,lost:0,flag:0};
+ o.push({k:2,x:ET.x,y:ET.y,r:78,t:1},{k:2,x:HT.x,y:HT.y,r:78,t:0});K.forEach((k,i)=>{k.id=i;push(k)});if(!demo)for(let i=0;i<5;i++)spawnPk()}
 function spawnPk(){for(let t=0;t<60;t++){const x=rnd(90,WW-90),y=rnd(320,WH-320);if(G.o.every(q=>hyp(x-q.x,y-q.y)>q.r+45)&&G.b.every(q=>hyp(x-q.x,y-q.y)>70)&&G.pk.every(q=>hyp(x-q.x,y-q.y)>220)){const n=[0,1,2,3].map(k=>G.pk.filter(p=>p.k==k).length),m=Math.min(...n),L=[0,1,2,3].filter(k=>n[k]==m);G.pk.push({x,y,k:L[R()*L.length|0],t:R()*6});return}}}
 function push(k){for(const o of G.o){const dx=k.x-o.x,dy=k.y-o.y,d=hyp(dx,dy)||1,m=o.r+17;if(d<m){k.x=o.x+dx/d*m;k.y=o.y+dy/d*m}}k.x=cl(k.x,30,WW-30);k.y=cl(k.y,60,WH-30)}
 function clear(a,b){const dx=b.x-a.x,dy=b.y-a.y,L=dx*dx+dy*dy||1;return G.o.every(o=>{const u=cl(((o.x-a.x)*dx+(o.y-a.y)*dy)/L,0,1);return hyp(a.x+dx*u-o.x,a.y+dy*u-o.y)>o.r+3})}
@@ -112,11 +118,12 @@ function lead(k,q){const t=hyp(q.x-k.x,q.y-k.y)/600;return Math.atan2(q.y+q.vy*t
 function move(k,x,y,s,dt){const ox=k.x,oy=k.y;k.x+=x*s*dt;k.y+=y*s*dt;push(k);k.vx=(k.x-ox)/dt;k.vy=(k.y-oy)/dt;const v=hyp(k.vx,k.vy);k.mv=v>15;k.walk+=v*dt*.055;return v}
 function bot(k,dt){const D=G.D[k.team];k.think-=dt;k.sideT-=dt;if(k.sideT<0){k.sideT=rnd(.8,2.2);k.side=-k.side;if(k.team){k.hx=cl(k.hx+rnd(-130,130),80,WW-80);k.hy=cl(k.hy+rnd(-100,110),330,1250)}}
  if(k.think<0){k.think=.25;k.tg=nearest(k,k.team?560:600,true);k.los=!!k.tg&&clear(k,k.tg)}
- let gx=0,gy=0,sp=k.team?105:112,q=k.tg&&k.tg.hp>0?k.tg:null;
+ let gx=0,gy=0,sp=D.v,q=k.tg&&k.tg.hp>0?k.tg:null;
  if(q){const dx=q.x-k.x,dy=q.y-k.y,d=hyp(dx,dy)||1,f=!k.los||d>340?1:d<200?-.8:0;gx=dx/d*f-dy/d*k.side*.7;gy=dy/d*f+dx/d*k.side*.7;k.a=Math.atan2(dy,dx);
   if(k.los&&d<RANGE-20&&k.cd<=0){shoot(k,lead(k,q),covered(q,k)?D.s*2+.1:D.s);k.cd=D.c*rnd(.75,1.25)}}
- else{let tx=k.hx,ty=k.hy;const left=G.K.filter(e=>e.team&&e.hp>0).length;if(!k.team||G.t>75||left<4){let bd=1e9;for(const e of G.K)if(e.team!=k.team&&e.hp>0){const d=hyp(e.x-k.x,e.y-k.y);if(d<bd){bd=d;tx=e.x;ty=e.y}}}
+ else{let tx=k.hx,ty=k.hy;const left=G.K.filter(e=>e.team&&e.hp>0).length;if(!k.team||G.vs||G.t>G.d.a||left<4){let bd=1e9;for(const e of G.K)if(e.team!=k.team&&e.hp>0){const d=hyp(e.x-k.x,e.y-k.y);if(d<bd){bd=d;tx=e.x;ty=e.y}}}
   const dx=tx-k.x,dy=ty-k.y,d=hyp(dx,dy);if(d>30){gx=dx/d;gy=dy/d;k.a=Math.atan2(gy,gx)}}
+ k.look=(k.look||0)-dt;if(k.look<0){k.look=.1;if(k.dodge<=0)for(const d of G.darts){if(d.team==k.team||d.sk&&d.sk[k.id])continue;const dx=k.x-d.x,dy=k.y-d.y,ca=Math.cos(d.a),sa=Math.sin(d.a),f=dx*ca+dy*sa,o=dy*ca-dx*sa;if(f>20&&f<260&&Math.abs(o)<32){(d.sk=d.sk||{})[k.id]=1;if(R()<D.j){const z=o>=0?1:-1;k.dodge=.3;k.da=Math.atan2(ca*z,-sa*z);break}}}}
  if(k.dodge>0){k.dodge-=dt;gx=Math.cos(k.da);gy=Math.sin(k.da)}
  for(const e of G.K)if(e!=k&&e.hp>0){const dx=k.x-e.x,dy=k.y-e.y,d=hyp(dx,dy)||1;if(d<60){gx+=dx/d*(60-d)/40;gy+=dy/d*(60-d)/40}}
  const m=hyp(gx,gy);if(m>.15){const u=Math.min(1,m),v=move(k,gx/m*u,gy/m*u,sp,dt);if(v<sp*.35*u){k.stuck+=dt;if(k.stuck>.25){k.stuck=0;k.dodge=.7;k.da=Math.atan2(gy,gx)+(R()<.5?1.5:-1.5)}}else k.stuck=0}else{k.vx=k.vy=0;k.mv=false}}
@@ -230,14 +237,16 @@ function lobbyDraw(){const ok=!!room;$('lc').hidden=ok||busy;$('lh').hidden=$('s
  if(mp&&myTeam!=null&&P.some(q=>q.peer<mp.peer&&q.presence.n===myAni)){const f=ANI.map((_,i)=>i).filter(i=>!P.some(q=>q.presence.n===i));if(f.length){myAni=f[R()*f.length|0];pres({n:myAni});setTimeout(()=>{if(mode=='lobby')lobbyDraw()},0);return}}
  for(const t of[0,1]){$('t'+t).className=(t?'r':'b')+(myTeam===t?' me':'');const box=$('l'+t);box.textContent='';P.filter(q=>q.presence.tm===t).slice(0,10).forEach(q=>{const d=document.createElement('span');d.style.display='block';d.textContent=(ANI[q.presence.n]||'Gast')+(q.sameTab?' (du)':'');box.append(d)})}}
 function pick(t){audio();if(players().filter(p=>p.presence.tm===t&&!p.sameTab).length>=10)return;myTeam=t;msg='';pres({n:myAni,tm:t});lobbyDraw()}
+function versus(){G.vs=[0,1].every(t=>G.K.some(k=>k.hum&&k.team==t));if(G.vs)G.K.filter(k=>k.team).forEach((k,i)=>{k.x=G.K[i].x;k.y=2460-G.K[i].y;push(k);k.px=k.x;k.py=k.y})}
 function claim(peer,ani,team){let i=G.slots[peer];if(i==null){i=G.K.findIndex(k=>k.team==team&&k.hp>0&&!k.peer);if(i<0)return null;G.slots[peer]=i}const k=G.K[i];if(!k.hum){k.hum=true;k.peer=peer;k.an=num(ani,0,ANI.length-1)|0;k.px=k.x;k.py=k.y;k.fire=false}return i}
 function hostStart(l){const mp=mePeer();if(!mp||!room.hub||myTeam==null)return;audio();level=l;net='host';newGame(false,R()*1e9|0);G.id=(R()*1e9|0)+1;G.me.hum=false;
  G.K.filter(k=>k.team==1).slice(0,5).forEach((k,i)=>{k.x=750+(i-2)*90;k.y=430;push(k)});
- const P=players(),h=[0,1].map(t=>P.some(p=>p.presence.tm===t)||myTeam===t);G.D=[0,1].map(t=>h[t]?{s:G.d.fs,c:G.d.fc}:{s:G.d.es,c:G.d.ec});
- G.me=G.K[claim(mp.peer,myAni,myTeam)];G.cam={x:G.me.x,y:G.me.y};P.forEach(p=>claim(p.peer,p.presence.n,p.presence.tm));sendT=0;show('play')}
+ const P=players();
+ G.me=G.K[claim(mp.peer,myAni,myTeam)];G.cam={x:G.me.x,y:G.me.y};P.forEach(p=>claim(p.peer,p.presence.n,p.presence.tm));versus();G.cam={x:G.me.x,y:G.me.y};balance();sendT=0;show('play')}
 function hostTick(dt){const mp=mePeer(),here={};const h=hostPeer();if(mp&&h&&h.peer<mp.peer&&!G.won){pres({s:null});net=null;enter(h);return}
  for(const p of players()){here[p.peer]=1;if(p.sameTab)continue;const i=claim(p.peer,p.presence.n,p.presence.tm);if(i==null)continue;const q=p.presence.p,k=G.K[i];if(Array.isArray(q)&&q[0]===G.id&&q[1]===i){k.px=num(q[2],30,WW-30);k.py=num(q[3],60,WH-30);k.fire=q[4]===1}else{k.px=k.x;k.py=k.y;k.fire=false}}
  for(const k of G.K)if(k.hum&&k!=G.me&&!here[k.peer])k.hum=k.fire=false;
+ const hn=G.K.map(k=>k.hum?k.team+1:0).join('');if(hn!=G.hn){G.hn=hn;balance()}
  step(dt);sendT-=dt;if(sendT<=0&&net=='host'){sendT=.066;pres({s:pack()})}}
 const I=Math.round;
 function pack(){return{i:G.id,sd:G.seed,l:level,q:++seq,w:G.won?G.wt+1:0,k:G.K.map(k=>[I(k.x),I(k.y),I(k.a*50),Math.max(0,k.hp),k.mv?1:0]),h:G.K.map((k,i)=>k.hum?[i,k.peer,k.an,I(Math.max(0,k.sp)*10),I(Math.max(0,k.su)*10),I(Math.max(0,k.sh)*10)]:0).filter(Boolean),d:G.darts.slice(-60).map(d=>[d.n,I(d.x),I(d.y),I(d.a*100),d.k]),p:G.pk.map(p=>[I(p.x),I(p.y),p.k])}}
